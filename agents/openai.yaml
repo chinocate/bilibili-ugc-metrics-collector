@@ -1,0 +1,4 @@
+interface:
+  display_name: "B站 UGC 客观数据采集"
+  short_description: "采集B站客观指标，按BV查重并安全同步飞书多维表格"
+  default_prompt: "Use $collect-bilibili-ugc-metrics to collect confirmed Bilibili samples and synchronize the local queue to Feishu Bitable."

@@ -1,0 +1,48 @@
+{
+  "manifest_version": 3,
+  "name": "B站 UGC 客观数据采集",
+  "description": "从当前B站视频页采集公开客观指标，人工确认后加入本地队列并同步到飞书。",
+  "version": "0.4.1",
+  "minimum_chrome_version": "96",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage"
+  ],
+  "host_permissions": [
+    "https://api.bilibili.com/*",
+    "http://127.0.0.1:8765/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.bilibili.com/video/*"
+      ],
+      "js": [
+        "core.js",
+        "content-script.js",
+        "float-preference.js",
+        "video-float.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "action": {
+    "default_title": "采集当前B站视频数据",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png"
+    }
+  },
+  "options_page": "queue.html"
+}

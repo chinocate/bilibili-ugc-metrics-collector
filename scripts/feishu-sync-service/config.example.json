@@ -1,0 +1,26 @@
+{
+  "app_id": "cli_请替换为飞书应用AppID",
+  "app_secret": "请替换为飞书应用AppSecret",
+  "app_token": "请替换为多维表格app_token",
+  "table_id": "请替换为数据表table_id",
+  "bvid_field": "BV号",
+  "field_map": {
+    "title": "标题",
+    "standardUrl": "标准链接",
+    "bvid": "BV号",
+    "publishedDate": "发布日期",
+    "authorName": "作者昵称",
+    "authorFollowers": "作者粉丝量",
+    "viewCount": "播放量",
+    "likeCount": "点赞数",
+    "coinCount": "投币数",
+    "favoriteCount": "收藏数",
+    "commentCount": "评论数",
+    "shareCount": "分享数",
+    "collectedAt": "采集时间"
+  },
+  "constant_fields": {
+    "平台": "B站",
+    "内容载体": "视频"
+  }
+}

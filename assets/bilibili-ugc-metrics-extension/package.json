@@ -1,0 +1,9 @@
+{
+  "name": "bilibili-ugc-metrics-extension",
+  "version": "0.4.1",
+  "private": true,
+  "description": "No-build Manifest V3 extension for objective Bilibili UGC metrics.",
+  "scripts": {
+    "test": "node --test tests/*.test.js"
+  }
+}

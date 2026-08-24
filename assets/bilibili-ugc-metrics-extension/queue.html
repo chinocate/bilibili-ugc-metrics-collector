@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>B站UGC本地采集队列</title>
+    <link rel="stylesheet" href="queue.css">
+  </head>
+  <body>
+    <main>
+      <header class="page-header">
+        <div>
+          <p class="eyebrow">BILIBILI UGC METRICS</p>
+          <h1>本地采集队列</h1>
+          <p class="subtitle">确认过的样本保存在本机；相同BV号会更新，不会重复创建。</p>
+        </div>
+        <div class="header-actions">
+          <button id="test-connection-button" class="secondary" type="button">测试飞书连接</button>
+          <button id="sync-pending-button" class="sync" type="button">同步待处理</button>
+          <button id="export-json-button" class="secondary" type="button">导出 JSON</button>
+          <button id="export-csv-button" class="primary" type="button">导出 CSV</button>
+        </div>
+      </header>
+
+      <section class="summary" aria-label="队列统计">
+        <article>
+          <span>队列总数</span>
+          <strong id="total-count">0</strong>
+        </article>
+        <article>
+          <span>数据完整</span>
+          <strong id="complete-count">0</strong>
+        </article>
+        <article>
+          <span>部分缺失</span>
+          <strong id="partial-count">0</strong>
+        </article>
+        <article>
+          <span>待同步</span>
+          <strong id="pending-count">0</strong>
+        </article>
+        <article>
+          <span>已同步</span>
+          <strong id="synced-count">0</strong>
+        </article>
+        <article>
+          <span>同步失败</span>
+          <strong id="failed-count">0</strong>
+        </article>
+      </section>
+
+      <section id="notice" class="notice" role="status" aria-live="polite" hidden></section>
+
+      <section class="queue-card">
+        <div class="queue-toolbar">
+          <div>
+            <h2>已确认样本</h2>
+            <p>重新采集使用B站公开接口刷新客观指标。</p>
+          </div>
+          <button id="clear-button" class="danger-ghost" type="button">清空队列</button>
+        </div>
+
+        <div id="empty-state" class="empty-state" hidden>
+          <strong>队列里还没有视频</strong>
+          <p>打开B站视频详情页，确认内容符合标准后，在扩展弹窗中点击“加入队列”。</p>
+        </div>
+
+        <div id="table-wrap" class="table-wrap" hidden>
+          <table>
+            <thead>
+              <tr>
+                <th>状态</th>
+                <th>视频</th>
+                <th>作者</th>
+                <th>播放</th>
+                <th>点赞</th>
+                <th>采集时间</th>
+                <th>操作</th>
+              </tr>
+            </thead>
+            <tbody id="queue-body"></tbody>
+          </table>
+        </div>
+        <nav id="pagination" class="pagination" aria-label="视频队列分页" hidden>
+          <button id="page-prev" class="secondary" type="button">上一页</button>
+          <span id="page-info" aria-live="polite"></span>
+          <button id="page-next" class="secondary" type="button">下一页</button>
+        </nav>
+      </section>
+
+      <p class="privacy-note">本地队列不会自动上传。卸载扩展或清除扩展数据前，请先导出备份。</p>
+    </main>
+
+    <script src="core.js"></script>
+    <script src="data-sources.js"></script>
+    <script src="integrations.js"></script>
+    <script src="queue-store.js"></script>
+    <script src="sync-client.js"></script>
+    <script src="queue.js"></script>
+  </body>
+</html>

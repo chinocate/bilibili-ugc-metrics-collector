@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>B站 UGC 客观数据采集</title>
+    <link rel="stylesheet" href="popup.css">
+  </head>
+  <body>
+    <main>
+      <header>
+        <div>
+          <p class="eyebrow">BILIBILI UGC METRICS</p>
+          <h1>客观数据采集</h1>
+        </div>
+        <span id="source-badge" class="source-badge" hidden></span>
+      </header>
+
+      <section id="status" class="status status-loading" role="status" aria-live="polite">
+        <span class="status-dot" aria-hidden="true"></span>
+        <div>
+          <strong id="status-title">正在采集</strong>
+          <p id="status-detail">正在读取当前视频页与公开数据接口…</p>
+        </div>
+      </section>
+
+      <section class="preference-row" aria-labelledby="float-setting-title">
+        <span class="preference-icon" aria-hidden="true">V</span>
+        <div class="preference-copy">
+          <strong id="float-setting-title">视频页快捷浮窗</strong>
+          <p id="float-setting-detail">在视频详情页显示一键采集入口</p>
+        </div>
+        <label class="switch" title="显示或隐藏视频页采集浮窗">
+          <input id="float-toggle" type="checkbox" checked>
+          <span class="switch-track" aria-hidden="true"></span>
+          <span class="visually-hidden">显示视频页采集浮窗</span>
+        </label>
+      </section>
+
+      <section id="record-panel" class="record-panel" aria-label="采集结果" hidden>
+        <dl id="record-list"></dl>
+      </section>
+
+      <footer class="primary-actions">
+        <button id="retry-button" class="secondary" type="button">重新采集</button>
+        <button id="queue-add-button" class="primary" type="button" disabled>加入队列</button>
+      </footer>
+      <div class="utility-actions">
+        <button id="copy-button" class="ghost" type="button" disabled>复制 JSON</button>
+        <button id="queue-open-button" class="ghost" type="button">采集队列（0）</button>
+      </div>
+      <p class="privacy-note">仅在点击时读取当前页；队列保存在本机，不上传数据。</p>
+    </main>
+
+    <script src="core.js"></script>
+    <script src="data-sources.js"></script>
+    <script src="integrations.js"></script>
+    <script src="queue-store.js"></script>
+    <script src="float-preference.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>
